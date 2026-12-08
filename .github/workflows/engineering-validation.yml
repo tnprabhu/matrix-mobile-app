@@ -1,0 +1,16 @@
+name: Engineering validation
+on:
+  push:
+    branches: [main, engineering/validation-pilot-20261208]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: engineering-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    uses: tnprabhu/cocreate-app/.github/workflows/reusable-validation.yml@6a522a72beb53913639ddcdcf20d6b90486238ee
+    with:
+      profile: streamlit
